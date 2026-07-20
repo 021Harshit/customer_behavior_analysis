@@ -85,6 +85,38 @@ FROM customer
 GROUP BY age_group
 ORDER BY total_revenue desc;
 
+-- Q11. Which locations contribute more to the revenue(top 5)?
+SELECT location, SUM(purchase_amount) AS revenue, COUNT(*) AS orders
+FROM customer
+GROUP BY location
+ORDER BY revenue DESC
+LIMIT 5;
+
+-- Q12. Total & average sales by category (which category sells more)
+SELECT Category,
+       COUNT(*) AS num_orders,
+       SUM(purchase_amount) AS total_sales,
+       ROUND(AVG(purchase_amount), 2) AS avg_order_value
+FROM customer
+GROUP BY category
+ORDER BY total_sales DESC;
+
+-- Customer segmentation — subscribers vs. discount/promo users
+-- Do subscribers spend/order more?
+SELECT subscription_status,
+       COUNT(*) AS customers,
+       ROUND(AVG(purchase_amount), 2) AS avg_spend,
+       ROUND(AVG(previous_purchases), 1) AS avg_past_purchases
+FROM customer
+GROUP BY subscription_status;
+
+-- Does a discount/promo change spend behavior?
+SELECT discount_applied,
+       COUNT(*) AS customers,
+       ROUND(AVG(purchase_amount), 2) AS avg_spend
+FROM customer
+GROUP BY discount_applied;
+
 
 
 
